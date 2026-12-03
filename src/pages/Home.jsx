@@ -1,7 +1,7 @@
 // ./pages/Home.js
 import { useRef } from "react";
 import styles from "./css/Home.module.css";
-import projects from "../data/projects";
+import projects from "../data/projects.js";
 import { Link } from "react-router-dom"
 
 export default function Home() {
@@ -28,8 +28,7 @@ export default function Home() {
         </p>
         <div className={styles.heroLinks}>
           <a href="#work">See my work</a>
-          <a href="/Your_Resume.pdf">Download resume</a>
-          <a href="mailto:you@example.com">Email me</a>
+          <a href="mailto:limyancheng8@gmail.com">Email me</a>
         </div>
       </section>
 
@@ -46,7 +45,7 @@ export default function Home() {
         <ul className={styles.track} ref={trackRef}>
           {projects.map((p) => (
             <li key={p.title} className={styles.card}>
-              <a href={p.link} className={styles.cardLink}>
+              <Link to={`/work/${p.slug}`} className={styles.cardLink}>
                 <div
                   className={styles.thumb}
                   style={{ background: p.color }}
@@ -61,7 +60,7 @@ export default function Home() {
                   <p>{p.description}</p>
                   <p className={styles.tools}>{p.tools.join(", ")}</p>
                 </div>
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
