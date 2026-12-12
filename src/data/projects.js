@@ -67,7 +67,7 @@ const projects = [
     ],
     gallery: [],                        // optional: extra imported images
     links: [
-      { label: "View on Youtube", href: "https://colderice.itch.io/microwaved" },
+      
     ],
   },
   {
